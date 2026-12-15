@@ -1,0 +1,23 @@
+{
+  "name": "reliefgrid-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ReliefGrid AI: disaster relief coordination platform (web portal, REST API and AI service)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace backend",
+    "dev:web": "npm run dev --workspace frontend",
+    "dev:db": "npm run dev:db --workspace backend",
+    "seed:admin": "npm run seed:admin --workspace backend",
+    "seed:demo": "npm run seed:demo --workspace backend",
+    "test": "npm test --workspace backend && npm test --workspace frontend",
+    "lint": "npm run lint --workspace backend && npm run lint --workspace frontend",
+    "build": "npm run build --workspace frontend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
