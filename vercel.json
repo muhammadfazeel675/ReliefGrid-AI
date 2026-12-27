@@ -7,6 +7,10 @@
     "api/index.js": {
       "includeFiles": "backend/src/**",
       "maxDuration": 15
+    },
+    "api/realtime.js": {
+      "includeFiles": "backend/src/**",
+      "maxDuration": 300
     }
   },
   "rewrites": [

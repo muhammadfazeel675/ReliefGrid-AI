@@ -10,7 +10,7 @@
     font-size: 16px;
   }
   body {
-    @apply min-w-[1024px] antialiased;
+    @apply antialiased;
   }
   :focus-visible {
     outline: 3px solid #f59e0b;

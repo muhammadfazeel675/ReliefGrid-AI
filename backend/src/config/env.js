@@ -16,6 +16,9 @@ const config = {
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean),
+  // Shares real-time events between server instances through MongoDB. Needed on Vercel, where
+  // each function runs on its own; a single long-running server does not need it.
+  realtimeFanout: Boolean(process.env.VERCEL) || process.env.REALTIME_FANOUT === 'true',
   aiServiceUrl: process.env.AI_SERVICE_URL || 'http://localhost:8000',
   smtp: {
     host: process.env.SMTP_HOST || '',

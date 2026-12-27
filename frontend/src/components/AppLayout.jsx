@@ -2,6 +2,7 @@ import { Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import NavMenu from './NavMenu';
 import InactivityTimer from './InactivityTimer';
+import NotificationBell from './NotificationBell';
 
 // Responsive base layout (UX-02, S1-22): sidebar and content side by side from 1024px up,
 // a skip link for keyboard users (S1-23), and the inactivity timer for logged-in pages (AC-05).
@@ -15,7 +16,7 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen min-w-[1024px] bg-slate-50">
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
@@ -30,6 +31,7 @@ export default function AppLayout() {
           <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 xl:px-10">
             <p className="text-sm text-slate-600">Disaster relief coordination</p>
             <div className="flex items-center gap-4">
+              <NotificationBell />
               <div className="text-right">
                 <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
                 <p className="text-xs text-slate-600">{user?.roleLabel || user?.role}</p>

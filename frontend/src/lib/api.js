@@ -50,6 +50,8 @@ export const api = {
   get: (path, params) => request('GET', `${path}${qs(params)}`),
   post: (path, body = {}) => request('POST', path, body),
   patch: (path, body = {}) => request('PATCH', path, body),
+  put: (path, body = {}) => request('PUT', path, body),
+  del: (path) => request('DELETE', path),
   download: (path, params) => request('GET', `${path}${qs(params)}`, undefined, { raw: true }),
   qs,
 };

@@ -11,7 +11,8 @@
     "seed:demo": "node scripts/seed-demo.js",
     "dev:db": "node scripts/dev-db.js",
     "test": "jest --runInBand",
-    "lint": "eslint src tests scripts"
+    "lint": "eslint src tests scripts",
+    "seed:items": "node scripts/seed-items.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -23,7 +24,8 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.8.4",
-    "nodemailer": "^6.9.16"
+    "nodemailer": "^6.9.16",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.16.0",
@@ -31,6 +33,7 @@
     "globals": "^15.13.0",
     "jest": "^29.7.0",
     "mongodb-memory-server": "^10.1.2",
+    "smtp-server": "^3.23.4",
     "supertest": "^7.0.0"
   },
   "jest": {
