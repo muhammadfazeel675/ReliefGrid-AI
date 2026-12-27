@@ -12,7 +12,8 @@ docs/         API contracts and sprint documentation
 ```
 
 Each feature lives in its own folder and is picked up automatically, so modules can be added,
-tested or replaced without editing shared files (NFR-07). See `docs/api-contracts.md`.
+tested or replaced without editing shared files (NFR-07). See `docs/api-contracts.md` and
+`docs/api-contracts-sprint2.md`.
 
 ## Run it locally
 
@@ -39,7 +40,13 @@ npm install
    For a real deployment use `npm run seed:admin --workspace backend` with
    `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` set in `backend/.env`.
 
-3. **API** (port 5000) and **portal** (port 5173), each in its own window:
+3. **Relief items.** Fills the item catalogue used by the warehouse pages:
+
+   ```powershell
+   npm run seed:items
+   ```
+
+4. **API** (port 5000) and **portal** (port 5173), each in its own window:
 
    ```powershell
    npm run dev:api
@@ -49,7 +56,7 @@ npm install
    npm run dev:web
    ```
 
-4. Open http://localhost:5173 and log in. With no SMTP settings, emails (login codes,
+5. Open http://localhost:5173 and log in. With no SMTP settings, emails (login codes,
    verification and reset links) are printed in the API window.
 
 ## Tests and lint
@@ -61,6 +68,8 @@ npm run lint
 
 The API tests start their own temporary MongoDB, so they never touch real data.
 AI service: see `ai-service/README.md`.
+
+The public pages need no login: `/request-help` (relief request) and `/volunteer/register`.
 
 ## Deploy
 

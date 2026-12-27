@@ -103,6 +103,15 @@ export default function LoginPage() {
             Forgot your password?
           </Link>
         </p>
+        <p className="border-t border-slate-200 pt-4 text-center text-sm">
+          <Link to="/request-help" className="text-brand-700 underline">
+            Request relief
+          </Link>
+          <span aria-hidden="true"> · </span>
+          <Link to="/volunteer/register" className="text-brand-700 underline">
+            Register as a volunteer
+          </Link>
+        </p>
       </form>
     </AuthShell>
   );
