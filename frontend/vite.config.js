@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5173,
     // In development the portal calls /api on the same origin; Vite forwards it to the API.
     proxy: {
-      '/api': { target: process.env.VITE_API_PROXY || 'http://localhost:5000', changeOrigin: true },
+      '/api': { target: process.env.VITE_API_PROXY || 'http://localhost:5000', changeOrigin: true, ws: true },
     },
   },
   build: {

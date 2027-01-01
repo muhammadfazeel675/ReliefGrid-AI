@@ -6,6 +6,9 @@ import { useEffect, useMemo, useState } from 'react';
 // - 10, 25 or 50 rows per page
 // - sort, filter and page are kept in sessionStorage for the browser session (pass stateKey)
 //
+// - onRowClick(row) opens a record when its row is clicked; put a link in one cell as well, for
+//   keyboard users
+//
 // columns: [{ key, header, render?(row), sortValue?(row), filterable? (default true), filterValue?(row) }]
 const PAGE_SIZES = [10, 25, 50];
 
@@ -24,7 +27,7 @@ function cellText(col, row) {
   return String(row[col.key] ?? '');
 }
 
-export default function DataTable({ columns, rows, stateKey, caption, emptyMessage = 'No records found.', rowKey = 'id' }) {
+export default function DataTable({ columns, rows, stateKey, caption, emptyMessage = 'No records found.', rowKey = 'id', onRowClick }) {
   const saved = loadState(stateKey);
   const [sort, setSort] = useState(saved?.sort || { key: null, dir: 'asc' });
   const [filters, setFilters] = useState(saved?.filters || {});
@@ -107,6 +110,7 @@ export default function DataTable({ columns, rows, stateKey, caption, emptyMessa
                 );
               })}
             </tr>
+            {columns.some((col) => col.filterable !== false) && (
             <tr>
               {columns.map((col) => (
                 <th key={col.key} scope="col" className="px-3 pb-2">
@@ -123,6 +127,7 @@ export default function DataTable({ columns, rows, stateKey, caption, emptyMessa
                 </th>
               ))}
             </tr>
+            )}
           </thead>
           <tbody className="divide-y divide-slate-100">
             {visible.length === 0 ? (
@@ -133,7 +138,11 @@ export default function DataTable({ columns, rows, stateKey, caption, emptyMessa
               </tr>
             ) : (
               visible.map((row, i) => (
-                <tr key={row[rowKey] ?? i} className="hover:bg-slate-50">
+                <tr
+                  key={row[rowKey] ?? i}
+                  className={`hover:bg-slate-50 ${onRowClick ? 'cursor-pointer' : ''}`}
+                  onClick={onRowClick ? (e) => !e.target.closest('a, button') && onRowClick(row) : undefined}
+                >
                   {columns.map((col) => (
                     <td key={col.key} className="px-3 py-2 align-top text-slate-800">
                       {col.render ? col.render(row) : String(row[col.key] ?? '')}
