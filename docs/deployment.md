@@ -31,10 +31,23 @@ Because both share one origin, the session cookie works without cross-site setti
 3. Deploy. Then create the first administrator from your laptop against the Atlas database:
    put the Atlas `MONGODB_URI`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `backend/.env`
    and run `npm run seed:admin --workspace backend`.
-4. Check `https://<your-app>/api/health` returns `"status": "ok"`.
+4. With the same `backend/.env`, run `npm run seed:items` once to fill the relief item catalogue.
+   Until then no stock can be recorded. Running it again changes nothing.
+5. Check `https://<your-app>/api/health` returns `"status": "ok"`.
 
 Without SMTP settings, production emails are only written to the function logs, so users
 cannot receive login codes. Gmail works with an app password (`smtp.gmail.com`, port 587).
+
+## Live updates
+
+`api/realtime.js` is a second function that holds the WebSocket connections
+([Vercel WebSockets](https://vercel.com/docs/functions/websockets)). It needs **Fluid compute**,
+under **Settings → Functions**. Functions do not share memory, so events pass between them through
+the `realtimeevents` collection, which adds up to about two seconds. If the connection cannot be
+opened, pages reload their data every 10 seconds instead.
+
+After the first deployment, open the request dashboard, send a request from the public form in
+another browser, and check in the browser's network tab that `/api/realtime` answers 101.
 
 ## Recovery
 

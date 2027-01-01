@@ -1,5 +1,7 @@
 # ReliefGrid AI API contracts (Sprint 1)
 
+Sprint 2 endpoints are in `api-contracts-sprint2.md`.
+
 ReliefGrid AI has three independent modules (NFR-07):
 
 | Module | Folder | Tech | Talks to |

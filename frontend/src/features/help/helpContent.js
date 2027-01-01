@@ -106,4 +106,56 @@ export const helpTopics = [
       'Select Post announcement. It appears on every user’s dashboard straight away.',
     ],
   },
+  {
+    id: 'incidents',
+    title: 'Creating and managing incidents',
+    roles: [ROLES.SYSTEM_ADMIN, ROLES.NGO_ADMIN],
+    steps: [
+      'Open Incidents and select New incident. Fill in the form, drop a pin on the map and select Create incident.',
+      'The incident page shows the severity score and the points behind it. Select Change level to adjust it with a reason.',
+      'Move the incident through Reported, Active, Contained and Resolved with the button in the Status box. Steps cannot be skipped or undone.',
+      'Select Assign people to add coordinators and warehouse managers. They are notified by email and in the portal.',
+      'Open Incident map to see every open incident. Resolved incidents leave the map but can still be searched.',
+    ],
+  },
+  {
+    id: 'incident-notes',
+    title: 'Adding notes to an incident',
+    roles: [ROLES.SYSTEM_ADMIN, ROLES.NGO_ADMIN, ROLES.FIELD_COORDINATOR, ROLES.WAREHOUSE_MANAGER],
+    steps: ['Open an incident assigned to you and select the Notes tab.', 'Type your note and select Add note. Notes cannot be edited or deleted.', 'The Timeline tab lists everything that happened, and can be exported as CSV.'],
+  },
+  {
+    id: 'requests',
+    title: 'Handling relief requests',
+    roles: [ROLES.SYSTEM_ADMIN, ROLES.NGO_ADMIN],
+    steps: [
+      'Requests from the public form appear in Relief requests and on the Request dashboard by themselves.',
+      'Use the search and filters to narrow the queue. They stay set while you move between pages.',
+      'Open a request, check it and select Mark as verified. Then select Assign and choose a coordinator.',
+      'The coordinator gets an email and sees the request under My tasks.',
+    ],
+  },
+  {
+    id: 'availability',
+    title: 'Setting your availability',
+    roles: [ROLES.VOLUNTEER],
+    steps: ['Use the switch under My availability on your dashboard.', 'Coordinators see the change straight away.'],
+  },
+  {
+    id: 'warehouses',
+    title: 'Setting up warehouses',
+    roles: [ROLES.SYSTEM_ADMIN],
+    steps: ['Open Warehouses and select New warehouse.', 'Enter the name, address, capacity and manager, and drop a pin on the map.', 'Deactivate a warehouse that is no longer used. Its records are kept.'],
+  },
+  {
+    id: 'stock',
+    title: 'Recording stock',
+    roles: [ROLES.WAREHOUSE_MANAGER],
+    steps: [
+      'Open Record stock, choose the warehouse and Stock-in or Stock-out.',
+      'Type at least two letters of the item name or its code and choose it from the list.',
+      'Enter the quantity and a reference, then select Save transaction.',
+      'To correct a mistake, open the item from Inventory and select Reverse next to the entry.',
+    ],
+  },
 ];
